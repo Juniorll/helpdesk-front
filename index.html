@@ -20,6 +20,9 @@
       <h1 id="titulo-lista">Chamados</h1>
       <a id="novo" class="botao" href="formulario.html">Novo chamado</a>
     </div>
+    <div class="busca" data-melhoria="S">
+      <input id="busca" type="search" placeholder="Buscar no título ou na descrição" maxlength="100" aria-label="Buscar chamados">
+    </div>
     <div class="filtros" data-melhoria="A">
       <label>Categoria <select id="filtro"></select></label>
       <label>Status
@@ -44,9 +47,11 @@
       <span id="paginacao">Página 1</span>
       <button id="proxima" class="botao sec">Próxima</button>
     </div>
+    <footer class="rodape-api" data-melhoria="V"><span id="saude">Verificando a API...</span></footer>
   </main>
   <script src="js/anotacoes.js"></script>
   <script type="module" src="js/topo.js"></script>
+  <script type="module" src="js/saude.js"></script>
   <script type="module" src="js/pagina-lista.js"></script>
 </body>
 </html>

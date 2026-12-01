@@ -6,10 +6,11 @@ Front-end do Help Desk do Prof. Junior (SENAI · Técnico em Desenvolvimento de 
 
 | Ramo | O que tem | No ar |
 |---|---|---|
-| `main` | versão com melhorias: filtros, cores, comentários, três perfis e mais, cada melhoria marcada na tela | https://helpdesk-front-melhorias.vercel.app |
+| `main` | versão pronta para produção: tudo da versão com melhorias, mais segurança, senha, histórico, busca, Minha conta (LGPD) e monitoramento (melhorias O a V) | https://helpdesk-front-producao.vercel.app |
+| `versao-melhorias` | melhorias A a N: filtros, cores, comentários, três perfis e mais, cada uma marcada na tela | https://helpdesk-front-melhorias.vercel.app |
 | `versao-basica` | as 4 páginas essenciais: Entrar, Lista, Detalhe e Formulário | https://helpdesk-front-chi.vercel.app |
 
-O mesmo jeito de guardar versões da API: a `main` com as melhorias e o ramo `versao-basica` com o básico.
+As três conversam com a mesma API, que segue o mesmo esquema de ramos: `main`, `versao-melhorias` e `versao-basica`.
 
 ## Como os arquivos se ligam
 

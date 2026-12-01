@@ -16,6 +16,7 @@
     <span id="usuario"></span>
   </header>
   <main>
+    <div data-melhoria="P">
     <div class="duas">
       <form id="form-login" class="cartao">
         <h2>Entrar</h2>
@@ -25,16 +26,20 @@
       </form>
       <form id="form-cadastro" class="cartao">
         <h2>Criar conta</h2>
-        <label>Nome <input name="nome" required></label>
+        <label>Nome <input name="nome" required maxlength="80"></label>
         <label>E-mail <input name="email" type="email" required></label>
-        <label>Senha <input name="senha" type="password" required minlength="6"></label>
+        <label>Senha <input name="senha" type="password" required minlength="6" maxlength="72"></label>
         <button class="botao">Criar conta</button>
       </form>
     </div>
+    <p class="dica">Depois de 10 senhas erradas em 15 minutos, a API recusa novas tentativas desse endereço por um tempo (429).</p>
+    </div>
     <p id="mensagem" class="mensagem"></p>
+    <footer class="rodape-api" data-melhoria="V"><span id="saude">Verificando a API...</span></footer>
   </main>
   <script src="js/anotacoes.js"></script>
   <script type="module" src="js/topo.js"></script>
+  <script type="module" src="js/saude.js"></script>
   <script type="module" src="js/pagina-login.js"></script>
 </body>
 </html>

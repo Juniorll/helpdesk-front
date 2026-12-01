@@ -1,7 +1,7 @@
 // js/pagina-categorias.js · página nova (melhoria F): as categorias, quantos chamados em cada uma,
 // e o cadastro de uma nova, só para administradores (melhoria E)
 // Rotas usadas: GET /api/categorias (com a melhoria F, vem o _count) e POST /api/categorias
-import { api, usuarioDoToken } from './api.js';
+import { api, estaLogado, usuarioAtual } from './api.js';
 
 const painel = document.querySelector('#painel');
 const formulario = document.querySelector('#form-categoria');
@@ -24,7 +24,10 @@ async function carregar() {
   }));
 }
 
-formulario.hidden = usuarioDoToken()?.perfil !== 'admin';   // melhoria E: só o admin vê o cadastro
+// melhoria E: só o admin vê o cadastro (o perfil vem do /me, melhoria R)
+if (estaLogado()) {
+  usuarioAtual().then((eu) => { formulario.hidden = eu.perfil !== 'admin'; }).catch(() => {});
+}
 formulario.addEventListener('submit', async (evento) => {
   evento.preventDefault();
   try {

@@ -70,6 +70,15 @@ export function usuarioDoToken() {
 
 // melhoria N: os três perfis e como aparecem na tela
 export const NOME_PERFIL = { solicitante: 'solicitante', tecnico: 'técnico', admin: 'admin' };
-export function ehEquipe() {
-  return ['tecnico', 'admin'].includes(usuarioDoToken()?.perfil);
+export function ehEquipe(eu = usuarioDoToken()) {
+  return ['tecnico', 'admin'].includes(eu?.perfil);
+}
+
+// melhoria R: com a versaoToken, o perfil vale pelo banco, na hora. O token pode estar
+// desatualizado (a pessoa foi promovida depois do login), então as páginas perguntam à API.
+// A primeira chamada busca o /me; as outras da mesma página reaproveitam a resposta.
+let euDaApi = null;
+export function usuarioAtual() {
+  euDaApi ??= api('/api/auth/me');
+  return euDaApi;
 }

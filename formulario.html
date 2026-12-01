@@ -19,8 +19,8 @@
     <p><a href="index.html">Voltar para a lista</a></p>
     <h1 id="titulo">Novo chamado</h1>
     <form id="formulario" class="cartao" data-melhoria="D">
-      <label>Título <input name="titulo"></label>
-      <label>Descrição <textarea name="descricao" rows="4"></textarea></label>
+      <label>Título <input name="titulo" maxlength="120"></label>
+      <label>Descrição <textarea name="descricao" rows="4" maxlength="2000"></textarea></label>
       <label>Prioridade
         <select name="prioridade">
           <option value="baixa">Baixa</option>
@@ -40,9 +40,12 @@
       <button class="botao">Salvar</button>
     </form>
     <ul id="erros" class="erros"></ul>
+    <p class="dica" data-melhoria="O">Título com até 120 caracteres e descrição com até 2000: o navegador já não deixa passar disso, e a API confere de novo (400). Um envio acima de 20 KB recebe 413.</p>
+    <footer class="rodape-api" data-melhoria="V"><span id="saude">Verificando a API...</span></footer>
   </main>
   <script src="js/anotacoes.js"></script>
   <script type="module" src="js/topo.js"></script>
+  <script type="module" src="js/saude.js"></script>
   <script type="module" src="js/pagina-formulario.js"></script>
 </body>
 </html>

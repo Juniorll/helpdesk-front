@@ -1,9 +1,10 @@
 // js/pagina-detalhe.js · página: um chamado
 // melhorias B (comentários), C (só o dono edita e exclui), H (cores), I (mudar o status aqui)
-// e N (três perfis: quem abriu, quem atende, assumir o chamado)
+// N (três perfis: quem abriu, quem atende, assumir o chamado) e T (histórico de alterações)
 // Rotas usadas: GET e DELETE /api/chamados/:id, PATCH /api/chamados/:id/status,
-//               PATCH /api/chamados/:id/assumir, GET e POST /api/chamados/:id/comentarios
-import { api, estaLogado, usuarioDoToken, ehEquipe, ErroDaApi, NOME_PERFIL } from './api.js';
+//               PATCH /api/chamados/:id/assumir, GET e POST /api/chamados/:id/comentarios,
+//               GET /api/chamados/:id/historico
+import { api, estaLogado, usuarioAtual, ehEquipe, ErroDaApi, NOME_PERFIL } from './api.js';
 import { buscarChamado, excluirChamado } from './chamados.js';
 
 const titulo = document.querySelector('#titulo');
@@ -16,6 +17,7 @@ const formStatus = document.querySelector('#form-status');
 const listaComentarios = document.querySelector('#comentarios');
 const formComentario = document.querySelector('#form-comentarios');
 const avisoComentario = document.querySelector('#aviso-comentarios');
+const listaHistorico = document.querySelector('#historico');
 
 const id = new URLSearchParams(window.location.search).get('id');
 
@@ -54,11 +56,11 @@ async function iniciar() {
   );
 
   // melhoria N: quem abriu e quem está atendendo
-  const eu = usuarioDoToken();
+  const eu = await usuarioAtual();   // melhoria R: o perfil de agora
   const abriu = item.criadoPor ? (item.criadoPor.id === eu.id ? 'você' : item.criadoPor.nome) : 'não registrado';
   const atende = item.tecnico ? (item.tecnico.id === eu.id ? 'você' : item.tecnico.nome) : 'ninguém ainda';
   pessoas.textContent = `Aberto por ${abriu} · Responsável: ${atende}`;
-  botaoAssumir.hidden = !ehEquipe() || item.tecnicoId === eu.id || item.status === 'fechado';
+  botaoAssumir.hidden = !ehEquipe(eu) || item.tecnicoId === eu.id || item.status === 'fechado';
 
   // melhoria C: só quem abriu (ou o admin, melhoria N) vê Editar e Excluir
   const souDono = item.criadoPorId === null || item.criadoPorId === eu.id;
@@ -66,11 +68,30 @@ async function iniciar() {
 
   // melhoria I, só para a equipe (melhoria N)
   formStatus.elements.status.value = item.status;
-  formStatus.hidden = !ehEquipe();
+  formStatus.hidden = !ehEquipe(eu);
 
   formComentario.hidden = !estaLogado();
   mensagem.textContent = '';
-  await carregarComentarios();
+  await Promise.all([carregarComentarios(), carregarHistorico()]);
+}
+
+// ---- melhoria T: histórico de alterações, o mais recente primeiro ----
+async function carregarHistorico() {
+  const itens = await api(`/api/chamados/${id}/historico`);
+  listaHistorico.replaceChildren(...itens.map((x) => {
+    const li = document.createElement('li');
+    const quem = x.usuario?.nome ?? 'Conta excluída';
+    const quando = new Date(x.criadoEm).toLocaleString('pt-BR');
+    li.textContent = x.campo === 'tecnico'
+      ? `${quando} · ${quem} assumiu o chamado`
+      : `${quando} · ${quem} mudou o status de ${TEXTO[x.de] ?? x.de} para ${TEXTO[x.para] ?? x.para}`;
+    return li;
+  }));
+  if (itens.length === 0) {
+    const li = document.createElement('li');
+    li.textContent = 'Nenhuma alteração ainda.';
+    listaHistorico.append(li);
+  }
 }
 
 // ---- melhoria I: mudar o status sem abrir o formulário ----

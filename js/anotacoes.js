@@ -12,6 +12,14 @@ const MELHORIAS = {
   H: 'Status com cores',
   I: 'Mudar o status no Detalhe',
   N: 'Três perfis: solicitante, técnico e admin',
+  O: 'Proteções básicas e limites de tamanho',
+  P: 'Limite de tentativas no login',
+  Q: 'Trocar e redefinir senha',
+  R: 'Sair de todos os aparelhos',
+  S: 'Busca por texto',
+  T: 'Histórico de alterações',
+  U: 'Minha conta e LGPD',
+  V: 'Monitoramento: saúde da API',
 };
 
 function marcar(raiz = document) {
@@ -29,16 +37,19 @@ function marcar(raiz = document) {
   });
 }
 
-// faixa no topo: explica as marcas, liga e desliga, e leva à versão básica
+// faixa no topo: explica as marcas, liga e desliga, e leva às outras versões
 const faixa = document.createElement('div');
 faixa.className = 'aviso-versao';
 const texto = document.createElement('span');
-texto.textContent = 'Versão com melhorias. Cada quadro tracejado é uma melhoria: clique na etiqueta para ver como fazer.';
+texto.textContent = 'Versão pronta para produção. Cada quadro tracejado é uma melhoria: clique na etiqueta para ver como fazer.';
 const botao = document.createElement('button');
 const basica = document.createElement('a');
 basica.href = 'https://helpdesk-front-chi.vercel.app';
-basica.textContent = 'Ver a versão básica';
-faixa.append(texto, botao, basica);
+basica.textContent = 'Versão básica';
+const melhorias = document.createElement('a');
+melhorias.href = 'https://helpdesk-front-melhorias.vercel.app';
+melhorias.textContent = 'Versão com melhorias';
+faixa.append(texto, botao, basica, melhorias);
 document.body.prepend(faixa);
 
 function aplicar(ocultar) {

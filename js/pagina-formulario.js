@@ -1,7 +1,7 @@
 // js/pagina-formulario.js · página: cadastrar (sem id) ou editar (com ?id=)
 // melhoria D: cada erro aparece embaixo do campo dele
 // Rotas usadas: GET /api/categorias, GET /api/chamados/:id, POST /api/chamados, PUT /api/chamados/:id
-import { estaLogado, ehEquipe, ErroDaApi } from './api.js';
+import { estaLogado, ehEquipe, usuarioAtual, ErroDaApi } from './api.js';
 import { listarCategorias, buscarChamado, montarDados, cadastrarChamado, alterarChamado } from './chamados.js';
 
 const formulario = document.querySelector('#formulario');
@@ -40,7 +40,7 @@ async function iniciar() {
     return;
   }
   // melhoria N: só técnico e admin escolhem o status; chamado novo de solicitante começa aberto
-  if (!ehEquipe()) formulario.elements.status.closest('label').remove();
+  if (!ehEquipe(await usuarioAtual())) formulario.elements.status.closest('label').remove();
   const categorias = await listarCategorias();
   formulario.elements.categoriaId.replaceChildren(...categorias.map((x) => new Option(x.nome, x.id)));
   if (id) {                                              // modo edição: preenche com os dados atuais

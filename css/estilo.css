@@ -87,3 +87,10 @@ body.sem-anotacoes .tag-melhoria { display: none; }
 .tabela th, .tabela td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--borda); }
 .tabela select { width: auto; }
 .tabela-rolagem { overflow-x: auto; }
+.busca input { font-size: 1.05rem; }
+.dica { color: var(--apagado); font-size: .9rem; }
+.historico { list-style: none; padding: 0; display: grid; gap: .3rem; color: var(--apagado); }
+.historico li { border-left: 3px solid var(--borda); padding-left: .6rem; }
+.rodape-api { margin-top: 3rem; padding-top: .6rem; border-top: 1px solid var(--borda); color: var(--apagado); font-size: .85rem; }
+.senha-provisoria { display: flex; gap: .4rem; }
+.senha-provisoria input { width: 10rem; }

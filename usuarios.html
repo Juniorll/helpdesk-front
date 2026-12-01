@@ -21,15 +21,18 @@
       <p>Toda conta nova é <strong>solicitante</strong>. Aqui o administrador transforma alguém em <strong>técnico</strong> ou em <strong>admin</strong>.</p>
       <div class="tabela-rolagem">
         <table class="tabela">
-          <thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th></th></tr></thead>
+          <thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th></th><th>Senha provisória</th></tr></thead>
           <tbody id="usuarios"></tbody>
         </table>
       </div>
     </div>
+    <p class="dica" data-melhoria="Q">Alguém esqueceu a senha? Digite uma senha provisória na linha da pessoa e clique em Redefinir. Ela sai de todos os aparelhos, entra com a provisória e troca a senha em Minha conta.</p>
     <p id="mensagem" class="mensagem"></p>
+    <footer class="rodape-api" data-melhoria="V"><span id="saude">Verificando a API...</span></footer>
   </main>
   <script src="js/anotacoes.js"></script>
   <script type="module" src="js/topo.js"></script>
+  <script type="module" src="js/saude.js"></script>
   <script type="module" src="js/pagina-usuarios.js"></script>
 </body>
 </html>
