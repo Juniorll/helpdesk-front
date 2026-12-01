@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chamado · Help Desk</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html">Help Desk</a>
+    <span id="usuario"></span>
+  </header>
+  <main>
+    <p><a href="index.html">Voltar para a lista</a></p>
+    <h1 id="titulo"></h1>
+    <dl id="dados" class="dados"></dl>
+    <div id="acoes" class="acoes" hidden>
+      <button id="editar" class="botao">Editar</button>
+      <button id="excluir" class="botao perigo">Excluir</button>
+    </div>
+    <p id="mensagem" class="mensagem"></p>
+  </main>
+  <script type="module" src="js/topo.js"></script>
+  <script type="module" src="js/pagina-detalhe.js"></script>
+</body>
+</html>

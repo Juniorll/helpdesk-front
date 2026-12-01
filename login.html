@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar · Help Desk</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html">Help Desk</a>
+    <span id="usuario"></span>
+  </header>
+  <main>
+    <div class="duas">
+      <form id="form-login" class="cartao">
+        <h2>Entrar</h2>
+        <label>E-mail <input name="email" type="email" required></label>
+        <label>Senha <input name="senha" type="password" required></label>
+        <button class="botao">Entrar</button>
+      </form>
+      <form id="form-cadastro" class="cartao">
+        <h2>Criar conta</h2>
+        <label>Nome <input name="nome" required></label>
+        <label>E-mail <input name="email" type="email" required></label>
+        <label>Senha <input name="senha" type="password" required minlength="6"></label>
+        <button class="botao">Criar conta</button>
+      </form>
+    </div>
+    <p id="mensagem" class="mensagem"></p>
+  </main>
+  <script type="module" src="js/topo.js"></script>
+  <script type="module" src="js/pagina-login.js"></script>
+</body>
+</html>

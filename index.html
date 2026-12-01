@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chamados · Help Desk</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html">Help Desk</a>
+    <span id="usuario"></span>
+  </header>
+  <main>
+    <div class="cabeca">
+      <h1>Chamados</h1>
+      <a id="novo" class="botao" href="formulario.html">Novo chamado</a>
+    </div>
+    <label class="filtro">Categoria
+      <select id="filtro"></select>
+    </label>
+    <ul id="lista" class="lista"></ul>
+    <p id="mensagem" class="mensagem"></p>
+  </main>
+  <script type="module" src="js/topo.js"></script>
+  <script type="module" src="js/pagina-lista.js"></script>
+</body>
+</html>

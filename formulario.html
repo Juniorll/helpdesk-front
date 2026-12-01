@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário · Help Desk</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html">Help Desk</a>
+    <span id="usuario"></span>
+  </header>
+  <main>
+    <p><a href="index.html">Voltar para a lista</a></p>
+    <h1 id="titulo">Novo chamado</h1>
+    <form id="formulario" class="cartao">
+      <label>Título <input name="titulo"></label>
+      <label>Descrição <textarea name="descricao" rows="4"></textarea></label>
+      <label>Prioridade
+        <select name="prioridade">
+          <option value="baixa">Baixa</option>
+          <option value="media" selected>Média</option>
+          <option value="alta">Alta</option>
+        </select>
+      </label>
+      <label>Status
+        <select name="status">
+          <option value="aberto">Aberto</option>
+          <option value="em_andamento">Em andamento</option>
+          <option value="resolvido">Resolvido</option>
+          <option value="fechado">Fechado</option>
+        </select>
+      </label>
+      <label>Categoria <select name="categoriaId"></select></label>
+      <button class="botao">Salvar</button>
+    </form>
+    <ul id="erros" class="erros"></ul>
+  </main>
+  <script type="module" src="js/topo.js"></script>
+  <script type="module" src="js/pagina-formulario.js"></script>
+</body>
+</html>
