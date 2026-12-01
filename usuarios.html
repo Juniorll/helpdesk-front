@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usuários · Help Desk</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <nav class="navegacao">
+      <a class="marca" href="index.html">Help Desk</a>
+      <a href="index.html">Chamados</a>
+      <a href="categorias.html">Categorias</a>
+    </nav>
+    <span id="usuario"></span>
+  </header>
+  <main>
+    <h1>Usuários</h1>
+    <div data-melhoria="N">
+      <p>Toda conta nova é <strong>solicitante</strong>. Aqui o administrador transforma alguém em <strong>técnico</strong> ou em <strong>admin</strong>.</p>
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th></th></tr></thead>
+          <tbody id="usuarios"></tbody>
+        </table>
+      </div>
+    </div>
+    <p id="mensagem" class="mensagem"></p>
+  </main>
+  <script src="js/anotacoes.js"></script>
+  <script type="module" src="js/topo.js"></script>
+  <script type="module" src="js/pagina-usuarios.js"></script>
+</body>
+</html>

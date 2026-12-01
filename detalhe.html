@@ -8,19 +8,44 @@
 </head>
 <body>
   <header class="topo">
-    <a class="marca" href="index.html">Help Desk</a>
+    <nav class="navegacao">
+      <a class="marca" href="index.html">Help Desk</a>
+      <a href="index.html">Chamados</a>
+      <a href="categorias.html">Categorias</a>
+    </nav>
     <span id="usuario"></span>
   </header>
   <main>
     <p><a href="index.html">Voltar para a lista</a></p>
     <h1 id="titulo"></h1>
-    <dl id="dados" class="dados"></dl>
-    <div id="acoes" class="acoes" hidden>
+    <div class="linha" data-melhoria="N">
+      <span id="pessoas" class="pessoas"></span>
+      <button id="assumir" class="botao sec" hidden>Assumir este chamado</button>
+    </div>
+    <div data-melhoria="H">
+      <dl id="dados" class="dados"></dl>
+    </div>
+    <form id="form-status" class="linha" data-melhoria="I" hidden>
+      <label class="linha">Mudar o status <select name="status"></select></label>
+      <button class="botao">Salvar status</button>
+    </form>
+    <div id="acoes" class="acoes" data-melhoria="C" hidden>
       <button id="editar" class="botao">Editar</button>
       <button id="excluir" class="botao perigo">Excluir</button>
     </div>
     <p id="mensagem" class="mensagem"></p>
+
+    <section class="secao" data-melhoria="B">
+      <h2>Comentários</h2>
+      <ul id="comentarios" class="comentarios"></ul>
+      <form id="form-comentarios" class="cartao" hidden>
+        <label>Novo comentário <textarea name="texto" rows="3"></textarea></label>
+        <button class="botao">Comentar</button>
+      </form>
+      <p id="aviso-comentarios" class="erros"></p>
+    </section>
   </main>
+  <script src="js/anotacoes.js"></script>
   <script type="module" src="js/topo.js"></script>
   <script type="module" src="js/pagina-detalhe.js"></script>
 </body>

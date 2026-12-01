@@ -57,3 +57,19 @@ export async function login(email, senha) {
 export function cadastrarUsuario(nome, email, senha) {
   return api('/api/auth/cadastro', { metodo: 'POST', corpo: { nome, email, senha } });
 }
+
+// melhorias C e E: ler o que está dentro do token (id, nome, perfil)
+// O conteúdo do token não é secreto: só a assinatura protege contra alteração.
+export function usuarioDoToken() {
+  const token = lerToken();
+  if (!token) return null;
+  const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+  const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));      // TextDecoder: acentos do nome chegam certos
+}
+
+// melhoria N: os três perfis e como aparecem na tela
+export const NOME_PERFIL = { solicitante: 'solicitante', tecnico: 'técnico', admin: 'admin' };
+export function ehEquipe() {
+  return ['tecnico', 'admin'].includes(usuarioDoToken()?.perfil);
+}

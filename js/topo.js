@@ -1,8 +1,9 @@
-// js/topo.js · em todas as páginas: "Olá, Ana" + Sair, ou o link Entrar
+// js/topo.js · em todas as páginas: menu, "Olá, Ana" + perfil + Sair, ou o link Entrar
 // Rota usada: GET /api/auth/me
-import { api, estaLogado, sair } from './api.js';
+import { api, estaLogado, sair, NOME_PERFIL } from './api.js';
 
 const area = document.querySelector('#usuario');
+const menu = document.querySelector('.navegacao');
 
 async function iniciar() {
   if (!estaLogado()) {
@@ -15,8 +16,19 @@ async function iniciar() {
   const eu = await api('/api/auth/me');
   const botao = document.createElement('button');
   botao.textContent = 'Sair';
-  botao.addEventListener('click', () => { sair(); window.location.href = 'index.html'; });
-  area.replaceChildren(`Olá, ${eu.nome} `, botao);
+  botao.addEventListener('click', () => { sair(); window.location.href = 'login.html'; });
+  // melhorias E e N: o perfil aparece ao lado do nome
+  const perfil = document.createElement('span');
+  perfil.className = 'perfil';
+  perfil.textContent = NOME_PERFIL[eu.perfil] ?? eu.perfil;
+  area.replaceChildren(`Olá, ${eu.nome}`, perfil, ' ', botao);
+  // melhoria N: só o administrador vê o link da página de usuários
+  if (eu.perfil === 'admin') {
+    const link = document.createElement('a');
+    link.href = 'usuarios.html';
+    link.textContent = 'Usuários';
+    menu.append(link);
+  }
 }
 
 iniciar().catch(() => { sair(); });

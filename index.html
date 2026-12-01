@@ -8,20 +8,44 @@
 </head>
 <body>
   <header class="topo">
-    <a class="marca" href="index.html">Help Desk</a>
+    <nav class="navegacao">
+      <a class="marca" href="index.html">Help Desk</a>
+      <a href="index.html">Chamados</a>
+      <a href="categorias.html">Categorias</a>
+    </nav>
     <span id="usuario"></span>
   </header>
   <main>
     <div class="cabeca">
-      <h1>Chamados</h1>
+      <h1 id="titulo-lista">Chamados</h1>
       <a id="novo" class="botao" href="formulario.html">Novo chamado</a>
     </div>
-    <label class="filtro">Categoria
-      <select id="filtro"></select>
-    </label>
-    <ul id="lista" class="lista"></ul>
+    <div class="filtros" data-melhoria="A">
+      <label>Categoria <select id="filtro"></select></label>
+      <label>Status
+        <select id="filtro-status">
+          <option value="">Todos</option>
+          <option value="aberto">Aberto</option>
+          <option value="em_andamento">Em andamento</option>
+          <option value="resolvido">Resolvido</option>
+          <option value="fechado">Fechado</option>
+        </select>
+      </label>
+    </div>
+    <div class="linha" data-melhoria="N" hidden>
+      <label class="linha"><input type="checkbox" id="so-meus"> Só os chamados que eu atendo</label>
+    </div>
+    <div data-melhoria="H">
+      <ul id="lista" class="lista"></ul>
+    </div>
     <p id="mensagem" class="mensagem"></p>
+    <div class="paginacao" data-melhoria="A">
+      <button id="anterior" class="botao sec">Anterior</button>
+      <span id="paginacao">Página 1</span>
+      <button id="proxima" class="botao sec">Próxima</button>
+    </div>
   </main>
+  <script src="js/anotacoes.js"></script>
   <script type="module" src="js/topo.js"></script>
   <script type="module" src="js/pagina-lista.js"></script>
 </body>

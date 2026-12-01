@@ -8,13 +8,17 @@
 </head>
 <body>
   <header class="topo">
-    <a class="marca" href="index.html">Help Desk</a>
+    <nav class="navegacao">
+      <a class="marca" href="index.html">Help Desk</a>
+      <a href="index.html">Chamados</a>
+      <a href="categorias.html">Categorias</a>
+    </nav>
     <span id="usuario"></span>
   </header>
   <main>
     <p><a href="index.html">Voltar para a lista</a></p>
     <h1 id="titulo">Novo chamado</h1>
-    <form id="formulario" class="cartao">
+    <form id="formulario" class="cartao" data-melhoria="D">
       <label>Título <input name="titulo"></label>
       <label>Descrição <textarea name="descricao" rows="4"></textarea></label>
       <label>Prioridade
@@ -37,6 +41,7 @@
     </form>
     <ul id="erros" class="erros"></ul>
   </main>
+  <script src="js/anotacoes.js"></script>
   <script type="module" src="js/topo.js"></script>
   <script type="module" src="js/pagina-formulario.js"></script>
 </body>
